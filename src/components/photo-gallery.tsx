@@ -64,7 +64,7 @@ const photos: GalleryPhoto[] = [
     wide: true,
     landscape: true,
     zh: { alt: 'Nora 和鹿鹿在咖啡馆的合影', caption: '和鹿鹿在咖啡馆' },
-    en: { alt: 'Nora and Lulu together at a café', caption: 'At a café with Lulu' },
+    en: { alt: 'Nora and Alicia together at a café', caption: 'At a café with Alicia' },
   },
   {
     id: 'nora-lulu-home',
@@ -74,7 +74,7 @@ const photos: GalleryPhoto[] = [
     wide: true,
     landscape: true,
     zh: { alt: 'Nora 和鹿鹿的居家合影', caption: '和鹿鹿的日常合影' },
-    en: { alt: 'Nora and Lulu taking a cozy selfie', caption: 'Cozy selfie with Lulu' },
+    en: { alt: 'Nora and Alicia taking a cozy selfie', caption: 'Cozy selfie with Alicia' },
   },
   {
     id: 'lulu-cat',
@@ -82,7 +82,7 @@ const photos: GalleryPhoto[] = [
     categories: ['lulu', 'cat'],
     objectPosition: 'object-[50%_38%]',
     zh: { alt: '鹿鹿在沙发上撸猫', caption: '鹿鹿和小猫' },
-    en: { alt: 'Lulu petting the cat on the couch', caption: 'Lulu & the cat' },
+    en: { alt: 'Alicia petting Tabby on the couch', caption: 'Alicia & Tabby' },
   },
   {
     id: 'nora-cat-hug',
@@ -90,7 +90,7 @@ const photos: GalleryPhoto[] = [
     categories: ['cat'],
     objectPosition: 'object-[50%_35%]',
     zh: { alt: '被举高高的狸花白猫', caption: '被迫营业举高高' },
-    en: { alt: 'Tabby-and-white cat held up', caption: 'Held up for a photo' },
+    en: { alt: 'Tabby held up for a photo', caption: 'Tabby held up for a photo' },
   },
   {
     id: 'cat-sleepy',
@@ -99,7 +99,7 @@ const photos: GalleryPhoto[] = [
     objectPosition: 'object-center',
     landscape: true,
     zh: { alt: '眯着眼睛飞机耳的狸花白猫', caption: '一脸困倦的飞机耳' },
-    en: { alt: 'Sleepy tabby-and-white cat with airplane ears', caption: 'Sleepy airplane ears' },
+    en: { alt: 'Sleepy Tabby with airplane ears', caption: 'Sleepy Tabby with airplane ears' },
   },
   {
     id: 'cat-portrait',
@@ -108,7 +108,7 @@ const photos: GalleryPhoto[] = [
     objectPosition: 'object-[55%_40%]',
     landscape: true,
     zh: { alt: '窝在毯子上的狸花白猫侧颜', caption: '窝在毯子上的小猫' },
-    en: { alt: 'Tabby-and-white cat resting on a blanket', caption: 'Cozy cat nap' },
+    en: { alt: 'Tabby resting on a blanket', caption: 'Cozy Tabby nap' },
   },
 ]
 
@@ -136,8 +136,8 @@ export function PhotoGallery() {
   const filters: Array<{ key: Category; label: string }> = [
     { key: 'all', label: isEn ? `All (${photos.length})` : `全部 (${photos.length})` },
     { key: 'nora', label: `Nora (${countByTag('nora')})` },
-    { key: 'lulu', label: isEn ? `With Lulu (${countByTag('lulu')})` : `和鹿鹿 (${countByTag('lulu')})` },
-    { key: 'cat', label: isEn ? `Cat (${countByTag('cat')})` : `猫猫 (${countByTag('cat')})` },
+    { key: 'lulu', label: isEn ? `With Alicia (${countByTag('lulu')})` : `和鹿鹿 (${countByTag('lulu')})` },
+    { key: 'cat', label: isEn ? `Tabby (${countByTag('cat')})` : `猫猫 (${countByTag('cat')})` },
   ]
 
   const slides = visiblePhotos.map((photo) => {
@@ -154,7 +154,7 @@ export function PhotoGallery() {
               <Camera className="size-4" aria-hidden="true" />
             </span>
             <h2 id="gallery-heading" className="text-xl font-semibold tracking-tight text-on-surface sm:text-2xl">
-              {isEn ? 'Me, Lulu & My Cat' : '我、鹿鹿和猫猫'}
+              {isEn ? 'Me, Alicia & Tabby' : '我、鹿鹿和猫猫'}
             </h2>
           </div>
 

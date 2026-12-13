@@ -8,20 +8,29 @@ import { formatArticleDate, getArticleTagLabel } from '@/lib/articles'
 import { FlowerMark, SiteNavbar } from '@/components/site-navbar'
 import { useLocale } from '@/components/locale-provider'
 
+type AdjacentArticle = Pick<ArticleSummary, 'slug' | 'title' | 'title_en'>
+
 export function ArticleDetail({
   article,
-  children,
+  zhBody,
+  enBody,
   prevArticle,
   nextArticle,
 }: {
   article: ArticleSummary
-  children: ReactNode
-  prevArticle: Pick<ArticleSummary, 'slug' | 'title'> | null
-  nextArticle: Pick<ArticleSummary, 'slug' | 'title'> | null
+  zhBody: ReactNode
+  enBody: ReactNode
+  prevArticle: AdjacentArticle | null
+  nextArticle: AdjacentArticle | null
 }) {
   const { locale } = useLocale()
   const isEn = locale === 'en'
   const displayTag = getArticleTagLabel(article.tag, locale)
+  const displayTitle = isEn ? article.title_en : article.title
+  const displaySummary = isEn ? article.summary_en : article.summary
+  const displayMinutes = isEn ? article.readingMinutes_en : article.readingMinutes
+  const displayAuthor = isEn ? 'Nora' : (article.author || '雪雁')
+  const contentLang = isEn ? 'en' : 'zh-CN'
 
   return (
     <div className="mx-auto min-h-dvh w-full max-w-[1160px] px-4 sm:px-7 lg:px-10">
@@ -63,9 +72,9 @@ export function ArticleDetail({
               <span className="rounded-full bg-primary-container px-3 py-1 font-semibold text-on-primary-container">
                 {displayTag}
               </span>
-              <span lang="zh-CN" className="inline-flex items-center gap-1 text-on-surface-variant">
+              <span className="inline-flex items-center gap-1 text-on-surface-variant">
                 <UserRound className="size-3.5" aria-hidden="true" />
-                {article.author || '雪雁'}
+                {displayAuthor}
               </span>
               <span className="text-outline-variant" aria-hidden="true">·</span>
               <time dateTime={article.created_at} className="text-on-surface-variant tabular-nums">
@@ -74,23 +83,23 @@ export function ArticleDetail({
               <span className="text-outline-variant" aria-hidden="true">·</span>
               <span className="inline-flex items-center gap-1 text-on-surface-variant">
                 <Clock3 className="size-3.5" aria-hidden="true" />
-                {isEn ? `${article.readingMinutes} min read` : `约 ${article.readingMinutes} 分钟阅读`}
+                {isEn ? `${displayMinutes} min read` : `约 ${displayMinutes} 分钟阅读`}
               </span>
             </div>
 
-            <h1 lang="zh-CN" className="mt-4 text-2xl leading-tight font-bold tracking-tight text-on-surface sm:text-4xl">
-              {article.title}
+            <h1 lang={contentLang} className="mt-4 text-2xl leading-tight font-bold tracking-tight text-on-surface sm:text-4xl">
+              {displayTitle}
             </h1>
 
-            {article.summary && (
-              <p lang="zh-CN" className="mt-4 rounded-[20px] bg-surface-container-low px-4 py-3.5 text-sm leading-7 text-on-surface-variant dark:bg-surface-container">
-                {article.summary}
+            {displaySummary && (
+              <p lang={contentLang} className="mt-4 rounded-[20px] bg-surface-container-low px-4 py-3.5 text-sm leading-7 text-on-surface-variant dark:bg-surface-container">
+                {displaySummary}
               </p>
             )}
           </header>
 
           <div className="rounded-[32px] bg-surface-container-lowest px-6 py-8 sm:rounded-[40px] sm:px-10 sm:py-11 dark:bg-surface-container-low">
-            {children}
+            {isEn ? enBody : zhBody}
           </div>
         </article>
 
@@ -108,8 +117,8 @@ export function ArticleDetail({
                   <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
                   {isEn ? 'Newer' : '较新文章'}
                 </span>
-                <span lang="zh-CN" className="text-sm font-semibold text-on-surface group-hover:text-primary">
-                  {prevArticle.title}
+                <span lang={contentLang} className="text-sm font-semibold text-on-surface group-hover:text-primary">
+                  {isEn ? prevArticle.title_en : prevArticle.title}
                 </span>
               </Link>
             ) : (
@@ -124,8 +133,8 @@ export function ArticleDetail({
                   {isEn ? 'Older' : '较早文章'}
                   <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
-                <span lang="zh-CN" className="text-sm font-semibold text-on-surface group-hover:text-primary">
-                  {nextArticle.title}
+                <span lang={contentLang} className="text-sm font-semibold text-on-surface group-hover:text-primary">
+                  {isEn ? nextArticle.title_en : nextArticle.title}
                 </span>
               </Link>
             )}

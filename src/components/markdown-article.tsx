@@ -2,9 +2,15 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { assetPath } from '@/lib/asset-path'
 
-export function MarkdownArticle({ content }: { content: string }) {
+export function MarkdownArticle({
+  content,
+  lang = 'zh-CN',
+}: {
+  content: string
+  lang?: 'zh-CN' | 'en'
+}) {
   return (
-    <div lang="zh-CN" className="m3-article space-y-5 text-[1.02rem] leading-[1.95] text-on-surface">
+    <div lang={lang} className="m3-article space-y-5 text-[1.02rem] leading-[1.95] text-on-surface">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
@@ -83,7 +89,7 @@ export function MarkdownArticle({ content }: { content: string }) {
           table: ({ children }) => (
             <div
               role="region"
-              aria-label="可横向滚动的数据表格"
+              aria-label={lang === 'en' ? 'Horizontally scrollable data table' : '可横向滚动的数据表格'}
               tabIndex={0}
               className="my-6 overflow-x-auto rounded-[22px] border border-outline-variant/45 bg-surface-container-lowest focus-visible:outline-primary dark:bg-surface-container"
             >

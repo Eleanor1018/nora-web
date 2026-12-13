@@ -62,21 +62,24 @@ export default async function ArticlePage({
 
   const all = getArticleSummaries()
   const idx = all.findIndex((item) => item.slug === slug)
-  const prevArticle = idx > 0 ? { slug: all[idx - 1].slug, title: all[idx - 1].title } : null
+  const prevArticle =
+    idx > 0
+      ? { slug: all[idx - 1].slug, title: all[idx - 1].title, title_en: all[idx - 1].title_en }
+      : null
   const nextArticle =
     idx >= 0 && idx < all.length - 1
-      ? { slug: all[idx + 1].slug, title: all[idx + 1].title }
+      ? { slug: all[idx + 1].slug, title: all[idx + 1].title, title_en: all[idx + 1].title_en }
       : null
 
-  const { content, ...articleSummary } = article
+  const { content, content_en, ...articleSummary } = article
 
   return (
     <ArticleDetail
       article={articleSummary}
+      zhBody={<MarkdownArticle content={content} lang="zh-CN" />}
+      enBody={<MarkdownArticle content={content_en} lang="en" />}
       prevArticle={prevArticle}
       nextArticle={nextArticle}
-    >
-      <MarkdownArticle content={content} />
-    </ArticleDetail>
+    />
   )
 }

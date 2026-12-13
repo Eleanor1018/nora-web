@@ -95,7 +95,7 @@ function CatAvatar({ name, url, locale }: { name: string; url: string; locale: L
       aria-pressed={revealed}
       aria-label={
         locale === 'en'
-          ? (revealed ? 'Showing Nora — click or move away to show cat' : 'Showing cat — hover or click to reveal Nora')
+          ? (revealed ? 'Showing Nora — click or move away to show Tabby' : 'Showing Tabby — hover or click to reveal Nora')
           : (revealed ? '当前显示 Nora 的照片，点击或移开切回猫猫' : '当前显示猫猫头像，悬停或点击查看 Nora')
       }
       className="relative mx-auto block aspect-square w-[min(62vw,17rem)] cursor-pointer select-none rounded-full border-0 bg-transparent p-0 focus-visible:outline-primary sm:w-[min(41vw,21rem)] lg:w-full lg:max-w-[22rem]"
@@ -131,7 +131,7 @@ function CatAvatar({ name, url, locale }: { name: string; url: string; locale: L
           >
             <Image
               src={assetPath(failed ? '/avatar.jpg' : source)}
-              alt={locale === 'en' ? `${name || 'Nora'}'s cat avatar` : `${name || 'Nora'} 的猫咪头像`}
+              alt={locale === 'en' ? `${name || 'Nora'}'s cat Tabby` : `${name || 'Nora'} 的猫咪头像`}
               fill
               priority
               draggable={false}
@@ -254,7 +254,7 @@ const featureCards = [
     en: {
       title: 'About Nora',
       subtitle: 'Who I am',
-      description: 'Get to know me, things I love, daily life, and my sleepy cat.',
+      description: 'Get to know me, things I love, daily life, and my sleepy cat Tabby.',
     },
     icon: UserRound,
   },
@@ -358,6 +358,10 @@ function RecentArticles({ articles, locale }: { articles: ArticleSummary[]; loca
           <div className="grid gap-3 md:grid-cols-3 sm:gap-4">
             {articles.map((article) => {
               const displayTag = getArticleTagLabel(article.tag, locale)
+              const displayTitle = isEn ? article.title_en : article.title
+              const displaySummary = isEn ? article.summary_en : article.summary
+              const displayMinutes = isEn ? article.readingMinutes_en : article.readingMinutes
+              const contentLang = isEn ? 'en' : 'zh-CN'
               return (
                 <Link
                   key={article.id}
@@ -373,20 +377,20 @@ function RecentArticles({ articles, locale }: { articles: ArticleSummary[]; loca
                     </time>
                   </div>
 
-                  <h3 lang="zh-CN" className="mt-3.5 line-clamp-2 text-[1.0625rem] leading-snug font-semibold tracking-tight text-on-surface transition-colors group-hover:text-primary">
-                    {article.title}
+                  <h3 lang={contentLang} className="mt-3.5 line-clamp-2 text-[1.0625rem] leading-snug font-semibold tracking-tight text-on-surface transition-colors group-hover:text-primary">
+                    {displayTitle}
                   </h3>
 
-                  {article.summary && (
-                    <p lang="zh-CN" className="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-on-surface-variant">
-                      {article.summary}
+                  {displaySummary && (
+                    <p lang={contentLang} className="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-on-surface-variant">
+                      {displaySummary}
                     </p>
                   )}
 
                   <div className="mt-4 flex items-center justify-between gap-2 pt-2 text-xs">
                     <span className="inline-flex items-center gap-1 text-on-surface-variant">
                       <Clock3 className="size-3.5" aria-hidden="true" />
-                      {isEn ? `${article.readingMinutes} min read` : `约 ${article.readingMinutes} 分钟`}
+                      {isEn ? `${displayMinutes} min read` : `约 ${displayMinutes} 分钟`}
                     </span>
                     <span className="inline-flex items-center gap-1 font-semibold text-primary">
                       {isEn ? 'Read' : '阅读全文'}

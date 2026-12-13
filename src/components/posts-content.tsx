@@ -74,6 +74,11 @@ export function PostsContent({ articles }: { articles: ArticleSummary[] }) {
         <div className="grid gap-4">
           {visibleArticles.map((article) => {
             const displayTag = getArticleTagLabel(article.tag, locale)
+            const displayTitle = isEn ? article.title_en : article.title
+            const displaySummary = isEn ? article.summary_en : article.summary
+            const displayMinutes = isEn ? article.readingMinutes_en : article.readingMinutes
+            const contentLang = isEn ? 'en' : 'zh-CN'
+
             return (
               <Link
                 key={article.id}
@@ -90,30 +95,24 @@ export function PostsContent({ articles }: { articles: ArticleSummary[] }) {
                   <span className="text-outline-variant" aria-hidden="true">·</span>
                   <span className="inline-flex items-center gap-1 text-on-surface-variant">
                     <Clock3 className="size-3.5" aria-hidden="true" />
-                    {isEn ? `${article.readingMinutes} min read` : `约 ${article.readingMinutes} 分钟`}
+                    {isEn ? `${displayMinutes} min read` : `约 ${displayMinutes} 分钟`}
                   </span>
-                  {isEn && (
-                    <>
-                      <span className="text-outline-variant" aria-hidden="true">·</span>
-                      <span className="text-on-surface-variant">Chinese</span>
-                    </>
-                  )}
                 </div>
 
-                <h2 lang="zh-CN" className="mt-4 text-xl font-semibold tracking-tight text-on-surface transition-colors group-hover:text-primary sm:text-2xl">
-                  {article.title}
+                <h2 lang={contentLang} className="mt-4 text-xl font-semibold tracking-tight text-on-surface transition-colors group-hover:text-primary sm:text-2xl">
+                  {displayTitle}
                 </h2>
 
-                {article.summary && (
-                  <p lang="zh-CN" className="mt-2.5 max-w-3xl text-[0.95rem] leading-7 text-on-surface-variant">
-                    {article.summary}
+                {displaySummary && (
+                  <p lang={contentLang} className="mt-2.5 max-w-3xl text-[0.95rem] leading-7 text-on-surface-variant">
+                    {displaySummary}
                   </p>
                 )}
 
                 <div className="mt-5 flex items-center justify-between text-xs font-semibold text-primary">
-                  <span lang="zh-CN" className="inline-flex items-center gap-1.5 font-normal text-on-surface-variant">
+                  <span className="inline-flex items-center gap-1.5 font-normal text-on-surface-variant">
                     <BookOpenText className="size-3.5 text-primary" aria-hidden="true" />
-                    {isEn ? `By ${article.author || 'Nora'}` : `作者：${article.author || '雪雁'}`}
+                    {isEn ? 'By Nora' : `作者：${article.author || '雪雁'}`}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     {isEn ? 'Read article' : '阅读全文'}

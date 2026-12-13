@@ -57,7 +57,7 @@ export function AboutContent({
           <div className="relative size-44 overflow-hidden rounded-[36px] border-4 border-primary-container">
             <Image
               src={assetPath(profile.avatar_url || '/avatar.jpg')}
-              alt={isEn ? "Nora's cat avatar" : 'Nora 的猫咪头像'}
+              alt={isEn ? "Nora's cat Tabby" : 'Nora 的猫咪头像'}
               fill
               className="object-cover"
             />

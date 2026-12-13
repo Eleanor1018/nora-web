@@ -22,12 +22,23 @@ export function formatArticleDate(value: string, locale: Locale): string {
 
 export function estimateReadingMinutes(content: string): number {
   const plain = content
-    .replace(/!\[[^\]]*\]\([^)]+\)/g, '') // strip markdown images
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // keep link text, drop URLs
-    .replace(/https?:\/\/\S+/g, '') // strip bare URLs
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/https?:\/\/\S+/g, '')
     .replace(/[#*`\[\]()!>|-]/g, '')
     .replace(/\s+/g, '')
   return Math.max(2, Math.round(plain.length / 420))
+}
+
+export function estimateEnglishReadingMinutes(content: string): number {
+  const plain = content
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/[#*`\[\]()!>|-]/g, ' ')
+    .trim()
+  const words = plain ? plain.split(/\s+/).length : 0
+  return Math.max(2, Math.round(words / 220))
 }
 
 export function getArticleTagLabel(tag: string, locale: Locale): string {

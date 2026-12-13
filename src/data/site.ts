@@ -1,5 +1,6 @@
 import { SEED_ARTICLES } from '@/data/articles'
-import { estimateReadingMinutes } from '@/lib/articles'
+import { ARTICLE_TRANSLATIONS_EN } from '@/data/articles-en'
+import { estimateEnglishReadingMinutes, estimateReadingMinutes } from '@/lib/articles'
 
 export interface SiteProfile {
   id: number
@@ -25,16 +26,20 @@ export interface ArticleItem {
   id: number
   slug: string
   title: string
+  title_en: string
   summary: string
+  summary_en: string
   content: string
+  content_en: string
   tag: string
   author: string
   source_url: string
   created_at: string
   readingMinutes: number
+  readingMinutes_en: number
 }
 
-export type ArticleSummary = Omit<ArticleItem, 'content'>
+export type ArticleSummary = Omit<ArticleItem, 'content' | 'content_en'>
 
 export interface SiteBundle {
   profile: SiteProfile
@@ -84,22 +89,35 @@ const SOCIAL_LINKS: SocialLink[] = [
 
 const ARTICLES: ArticleItem[] = [...SEED_ARTICLES]
   .sort((a, b) => b.created_at.localeCompare(a.created_at))
-  .map((item, index) => ({
-    id: index + 1,
-    ...item,
-    readingMinutes: estimateReadingMinutes(item.content),
-  }))
+  .map((item, index) => {
+    const en = ARTICLE_TRANSLATIONS_EN[item.slug]
+    const contentEn = en?.content_en ?? item.content
+    return {
+      id: index + 1,
+      ...item,
+      title_en: en?.title_en ?? item.title,
+      summary_en: en?.summary_en ?? item.summary,
+      content_en: contentEn,
+      readingMinutes: estimateReadingMinutes(item.content),
+      readingMinutes_en: en
+        ? estimateEnglishReadingMinutes(contentEn)
+        : estimateReadingMinutes(item.content),
+    }
+  })
 
 const ARTICLE_SUMMARIES: ArticleSummary[] = ARTICLES.map((article) => ({
   id: article.id,
   slug: article.slug,
   title: article.title,
+  title_en: article.title_en,
   summary: article.summary,
+  summary_en: article.summary_en,
   tag: article.tag,
   author: article.author,
   source_url: article.source_url,
   created_at: article.created_at,
   readingMinutes: article.readingMinutes,
+  readingMinutes_en: article.readingMinutes_en,
 }))
 
 export function getSiteProfile(): SiteProfile {
