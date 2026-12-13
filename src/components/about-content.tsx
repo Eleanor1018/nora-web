@@ -1,7 +1,9 @@
 'use client'
 
 import Image from 'next/image'
+import { ArrowUpRight } from 'lucide-react'
 import type { SiteProfile, SocialLink } from '@/data/site'
+import { assetPath } from '@/lib/asset-path'
 import { SubpageShell } from '@/components/subpage-shell'
 import { GitHubIcon, XIcon, YouTubeIcon } from '@/components/social-icons'
 import { PhotoGallery } from '@/components/photo-gallery'
@@ -23,25 +25,40 @@ export function AboutContent({
 }) {
   const { locale } = useLocale()
   const isEn = locale === 'en'
-  const bio =
-    profile.bio ||
-    'Software engineer, full-stack developer, loves cooking, and enjoys listening to Zhou Shen.'
+  const aliciaLink = (
+    <a
+      href="https://aliciacervidae.github.io/my-homepage/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-baseline gap-0.5 font-semibold text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary"
+    >
+      Alicia
+      <ArrowUpRight className="inline size-3.5 translate-y-[1px]" aria-hidden="true" />
+    </a>
+  )
 
   return (
     <SubpageShell
       title="关于 Nora"
       titleEn="About Nora"
-      subtitle="软件工程师、全栈开发，喜欢做饭，爱听周深的歌。"
-      subtitleEn={bio}
+      subtitle={
+        <>
+          软件工程师、全栈开发，喜欢做饭，爱听周深的歌。有一个可爱的女朋友 {aliciaLink}。
+        </>
+      }
+      subtitleEn={
+        <>
+          Software engineer, full-stack developer, loves cooking, and enjoys listening to Zhou Shen. Have a lovely girlfriend, {aliciaLink}.
+        </>
+      }
     >
       <section className="grid gap-4 md:grid-cols-[0.9fr_1.3fr]">
         <div className="flex flex-col items-center justify-center rounded-[32px] bg-surface-container-low p-8 text-center">
           <div className="relative size-44 overflow-hidden rounded-[36px] border-4 border-primary-container">
             <Image
-              src={profile.avatar_url || '/avatar.jpg'}
+              src={assetPath(profile.avatar_url || '/avatar.jpg')}
               alt={isEn ? "Nora's cat avatar" : 'Nora 的猫咪头像'}
               fill
-              unoptimized
               className="object-cover"
             />
           </div>

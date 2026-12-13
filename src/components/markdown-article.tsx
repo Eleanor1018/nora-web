@@ -1,5 +1,6 @@
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import { assetPath } from '@/lib/asset-path'
 
 export function MarkdownArticle({ content }: { content: string }) {
   return (
@@ -111,7 +112,7 @@ export function MarkdownArticle({ content }: { content: string }) {
               <span className="inline-block overflow-hidden rounded-[22px] border border-outline-variant/35 bg-white p-3 shadow-xs">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={typeof src === 'string' ? src : ''}
+                  src={typeof src === 'string' ? assetPath(src) : ''}
                   alt={alt || ''}
                   className="max-h-[560px] w-auto max-w-full rounded-[14px] object-contain"
                   loading="lazy"

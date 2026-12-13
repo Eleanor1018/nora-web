@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import type { ArticleSummary, SiteBundle, SocialLink } from '@/data/site'
 import { formatArticleDate, getArticleTagLabel } from '@/lib/articles'
+import { assetPath } from '@/lib/asset-path'
 import { GitHubIcon, XIcon, YouTubeIcon } from '@/components/social-icons'
 import { FlowerMark, SiteNavbar } from '@/components/site-navbar'
 import { OngoingProjectsSection } from '@/components/project-cards'
@@ -129,7 +130,7 @@ function CatAvatar({ name, url, locale }: { name: string; url: string; locale: L
             transition={gentleSpring}
           >
             <Image
-              src={failed ? '/avatar.jpg' : source}
+              src={assetPath(failed ? '/avatar.jpg' : source)}
               alt={locale === 'en' ? `${name || 'Nora'}'s cat avatar` : `${name || 'Nora'} 的猫咪头像`}
               fill
               priority
@@ -146,7 +147,7 @@ function CatAvatar({ name, url, locale }: { name: string; url: string; locale: L
               className="absolute inset-0"
             >
               <Image
-                src="/gallery/nora-sunset.jpg"
+                src={assetPath('/gallery/nora-sunset.jpg')}
                 alt={locale === 'en' ? `${name || 'Nora'} in golden hour sunlight` : `落日余晖中的 ${name || 'Nora'}`}
                 fill
                 loading="lazy"
@@ -427,10 +428,36 @@ export function NoraWelcome({ initialData }: { initialData: SiteBundle }) {
                 <h1 id="welcome-heading" lang="en" className="m3-display text-on-surface">
                   Hi, I&apos;m <span className="m3-highlight">Nora</span>
                 </h1>
-                <p className="m3-wrap mx-auto mt-5 max-w-[30rem] text-[1.025rem] leading-[1.95] whitespace-pre-line text-on-surface-variant md:mx-0 lg:text-lg">
-                  {locale === 'en'
-                    ? (profile.bio.trim() || 'Software engineer, full-stack developer, loves cooking, and enjoys listening to Zhou Shen.')
-                    : '软件工程师、全栈开发，喜欢做饭，爱听周深的歌。'}
+                <p className="m3-wrap mx-auto mt-5 max-w-[32rem] text-[1.025rem] leading-[1.95] text-on-surface-variant md:mx-0 lg:text-lg">
+                  {locale === 'en' ? (
+                    <>
+                      Software engineer, full-stack developer, loves cooking, and enjoys listening to Zhou Shen. Have a lovely girlfriend,{' '}
+                      <a
+                        href="https://aliciacervidae.github.io/my-homepage/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-baseline gap-0.5 font-semibold text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary"
+                      >
+                        Alicia
+                        <ArrowUpRight className="inline size-3.5 translate-y-[1px]" aria-hidden="true" />
+                      </a>
+                      .
+                    </>
+                  ) : (
+                    <>
+                      软件工程师、全栈开发，喜欢做饭，爱听周深的歌。有一个可爱的女朋友{' '}
+                      <a
+                        href="https://aliciacervidae.github.io/my-homepage/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-baseline gap-0.5 font-semibold text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary"
+                      >
+                        Alicia
+                        <ArrowUpRight className="inline size-3.5 translate-y-[1px]" aria-hidden="true" />
+                      </a>
+                      。
+                    </>
+                  )}
                 </p>
                 <HeroSocialIcons socials={socials} locale={locale} />
               </div>

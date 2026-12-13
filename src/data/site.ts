@@ -46,7 +46,7 @@ const SITE_PROFILE: SiteProfile = {
   id: 1,
   name: 'Nora',
   headline: "Hi, I'm Nora",
-  bio: 'Software engineer, full-stack developer, loves cooking, and enjoys listening to Zhou Shen.',
+  bio: 'Software engineer, full-stack developer, loves cooking, and enjoys listening to Zhou Shen. Have a lovely girlfriend, Alicia.',
   status_text: '',
   avatar_url: '/avatar.jpg',
   updated_at: '2026-04-20T12:00:00.000Z',

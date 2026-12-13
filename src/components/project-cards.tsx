@@ -27,6 +27,7 @@ import {
 } from '@/data/projects'
 import { GitHubIcon } from '@/components/social-icons'
 import { useLocale, type Locale } from '@/components/locale-provider'
+import { assetPath } from '@/lib/asset-path'
 import { cn } from '@/lib/utils'
 
 const highlightIconMap = {
@@ -50,7 +51,7 @@ function ProjectIcon({ project, sizeClass = 'size-12 rounded-[16px]' }: { projec
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={project.iconLight}
+        src={assetPath(project.iconLight)}
         alt=""
         aria-hidden="true"
         className={cn('size-full object-cover', project.iconDark && 'dark:hidden')}
@@ -58,7 +59,7 @@ function ProjectIcon({ project, sizeClass = 'size-12 rounded-[16px]' }: { projec
       {project.iconDark && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={project.iconDark}
+          src={assetPath(project.iconDark)}
           alt=""
           aria-hidden="true"
           className="hidden size-full object-cover dark:block"
@@ -139,7 +140,7 @@ function LoopingDemoVideo({
       {!mounted ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={clip.poster}
+          src={assetPath(clip.poster)}
           alt={label}
           loading="lazy"
           decoding="async"
@@ -148,8 +149,8 @@ function LoopingDemoVideo({
       ) : (
         <video
           ref={videoRef}
-          src={clip.src}
-          poster={clip.poster}
+          src={assetPath(clip.src)}
+          poster={assetPath(clip.poster)}
           loop
           muted
           playsInline
@@ -194,8 +195,8 @@ function CardPreviewMedia({
   const isEn = locale === 'en'
 
   if (preview.kind === 'adaptive-image') {
-    const lightSrc = isEn ? preview.enLight : preview.zhLight
-    const darkSrc = isEn ? preview.enDark : preview.zhDark
+    const lightSrc = assetPath(isEn ? preview.enLight : preview.zhLight)
+    const darkSrc = assetPath(isEn ? preview.enDark : preview.zhDark)
     const alt = isEn ? preview.alt.en : preview.alt.zh
 
     return (
@@ -251,8 +252,8 @@ function ShowcasePreviewMedia({
   const isEn = locale === 'en'
 
   if (preview.kind === 'adaptive-image') {
-    const lightSrc = isEn ? preview.enLight : preview.zhLight
-    const darkSrc = isEn ? preview.enDark : preview.zhDark
+    const lightSrc = assetPath(isEn ? preview.enLight : preview.zhLight)
+    const darkSrc = assetPath(isEn ? preview.enDark : preview.zhDark)
     const alt = isEn ? preview.alt.en : preview.alt.zh
     const caption = isEn ? preview.caption.en : preview.caption.zh
 

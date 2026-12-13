@@ -6,6 +6,7 @@ import { MotionConfig, motion } from 'motion/react'
 import { Camera } from 'lucide-react'
 import { useLocale } from '@/components/locale-provider'
 import { GalleryLightbox } from '@/components/gallery-lightbox'
+import { assetPath } from '@/lib/asset-path'
 import { cn } from '@/lib/utils'
 
 type Category = 'all' | 'nora' | 'lulu' | 'cat'
@@ -141,7 +142,7 @@ export function PhotoGallery() {
 
   const slides = visiblePhotos.map((photo) => {
     const copy = isEn ? photo.en : photo.zh
-    return { src: photo.src, alt: copy.alt, caption: copy.caption }
+    return { src: assetPath(photo.src), alt: copy.alt, caption: copy.caption }
   })
 
   return (
@@ -221,7 +222,7 @@ export function PhotoGallery() {
                 )}
               >
                 <Image
-                  src={photo.src}
+                  src={assetPath(photo.src)}
                   alt={copy.alt}
                   fill
                   loading="lazy"

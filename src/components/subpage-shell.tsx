@@ -15,8 +15,8 @@ export function SubpageShell({
 }: {
   title: string
   titleEn?: string
-  subtitle: string
-  subtitleEn?: string
+  subtitle: ReactNode
+  subtitleEn?: ReactNode
   children: ReactNode
 }) {
   const { locale } = useLocale()
